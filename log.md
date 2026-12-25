@@ -12,3 +12,9 @@ The [problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-008211/) w
 - 2026-12-23T18:48:45+08:00 to 2026-12-23T18:48:45+08:00. Ran `python -I -B -X utf8 check.py`. Exit code 0. Compared [output.txt](output.txt) with the new output, ignoring line endings, the UTF-8 signature and trailing white space. They agree.
 
 Environment used for the rerun was python 3.14.0, numpy 2.4.3, scipy 1.17.1, sympy 1.14.0, mpmath 1.3.0. [Tool excerpts](trace/README.md).
+
+## 25 December 2026 · Proof clarification
+
+After the [accepted submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/5536) I reviewed the limitations recorded in the verification report with OpenAI Codex. Section 2 now controls the unnormalized iterates before inserting them in the mild equation. Section 4 bounds the separate deterministic errors in the stopping test. The checks exercise the Beta recurrence, Fourier tails, clamping and the small-time heat kernel.
+
+Run the original check.py and then [the additional check](check_short_time.py) with Python 3 from this directory. The output files are [the original example](output.txt) and [the added diagnostics](additional_output.txt). Both were rerun and compared against the saved outputs. These checks complement the analytic proof. The hypotheses and conclusions are unchanged. The original research trace is preserved.

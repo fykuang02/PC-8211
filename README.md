@@ -54,7 +54,35 @@ For clarity use the Gaussian Hermite expansion normalized so a symmetric degree-
 $$
  Y=\sum_{l,n\ge0}\frac{(-a)^{l+n}}{l!n!} I_{ln}(K_{ln}).          \tag{4}
 $$
-Indeed the expansion in $W_0$ gives the initial exponential including its deterministic factor in $m$. Each iteration of the Itô heat convolution in $W$ appends the next ordered heat kernel. Symmetrization on the full cube accounts for $1/n!$, as seen first with disjoint time boxes and then by the integral isometry. Bound (3) makes these iterations summable in squared norm, justifies insertion in the mild equation by isometry, and gives the usual Picard solution even for finite-measure data. This is the solution convention used throughout.
+Indeed the expansion in $W_0$ gives the initial exponential including its deterministic factor in $m$. Each iteration of the Itô heat convolution in $W$ appends the next ordered heat kernel. Symmetrization on the full cube accounts for $1/n!$, as seen first with disjoint time boxes and then by the integral isometry.
+
+### Insertion in the mild equation at short times
+
+Use (3) at the **fixed final time**. Replacing $t$ there by an intermediate time $u$ and integrating the resulting crude bound down to zero would be unjustified. In fact $p_u(1/2)\sim 2(2\pi u)^{-1/2}e^{-1/(8u)}$ by the periodized Gaussian, so even $1/p_u(1/2)$ is nonintegrable. Before the final normalization one can keep a heat kernel rather than dividing by its minimum.
+
+Write $V=\nu(\mathbb T)$, $J_n=\Gamma(1/2)^{n+1}/\Gamma((n+1)/2)$, and $(p_u*\nu)(z)=\int p_u(z-y)\nu(dy)$. Let $Z_0(u,z)$ be the initial measure in (1) convolved with $p_u$. Recursively let
+$$
+ Z_{n+1}(u,z)=-a\int_0^u\int_{\mathbb T}
+      p_{u-v}(z-w) Z_n(v,w)\,W(dv,dw).
+$$
+The subscript counts the order in $W$ alone. Include $W_0$ in the initial sigma field. For $0<u\le t$,
+$$
+ \mathbb E|Z_n(u,z)|^2
+ \le V e^{A\epsilon/2} A^n D^{n+1} J_n\,
+           u^{(n-1)/2}(p_u*\nu)(z).                               \tag{4a}
+$$
+For $n=0$ use Cauchy–Schwarz in $\nu$, the bound $\mathbb E e^{-2a\epsilon B(y)}\le e^{A\epsilon/2}$ and $p_u^2\le D u^{-1/2}p_u$. For the induction step apply the Itô isometry, bound the square of the last kernel by $D(u-v)^{-1/2}p_{u-v}$ and use spatial convolution. The remaining integral is
+$$
+ \int_0^u (u-v)^{-1/2} v^{(n-1)/2}\,dv
+   = u^{n/2} J_{n+1}/J_n .
+$$
+This also proves finiteness of each defining integral. The iterates are predictable in the stochastic-integral sense, by approximation of their deterministic ordered kernels by simple functions with strictly ordered disjoint time intervals and completion in the Itô isometry. With $W_0$ fixed they belong to mutually orthogonal noise orders. In particular
+$$
+ A\int_0^t\int p_{t-u}(x-z)^2
+      \sum_{n\ge0}\mathbb E|Z_n(u,z)|^2\,dz\,du
+   =\sum_{n\ge0}\mathbb E|Z_{n+1}(t,x)|^2<\infty .
+$$
+The equality is Tonelli and the isometry. The bound follows by (4a) at $t$, using the gamma denominator. Thus the partial sums converge also in the weighted predictable integrand norm, and their limit can be inserted in the mild equation. The ordered kernels after expanding the independent initial factor are exactly those in (4) upon division by $m$. This gives the Picard solution convention even for point masses.
 
 Projecting (4) onto the Gaussian variables of the two grids applies cell averaging in every tensor slot, by orthogonality of disjoint Gaussian coordinates. Denote this projection of kernels by $P_j$. The projected kernels are exactly the corresponding mixed moments of the coordinates of $F_j$, by the bridge density formula. Summing the generating function yields $Y_j$ above. In particular $Y_j\to Y$ almost surely by conditional expectation convergence, and in $L^2$ with
 $$
@@ -105,7 +133,84 @@ $$
 $$
 The first term bounds clamping on $Y$ by the small endpoint value on one side and the doubled power on the other. The second is the Lipschitz error from (5). Choose $R$ first, then enlarge the grid.
 
-No random bridge simulation is needed to evaluate (7) to a prescribed accuracy for the named computable data. Truncate (5) by total degree $m_0$, with tail bounded by $2^{-m_0}U(2A)$. Bound close time gaps in each fixed term by the simplex integral in §2 with one gap restricted to $[0,\delta]$. For projected norms Cauchy–Schwarz and contraction transfer the same $L^2$ approximation error. The remaining integrals have continuous heat kernels with uniformly controlled Fourier tails on separated times, and piecewise elementary bridge covariance factors. Integrate boxes split along the finitely many time, space and starting-point cuts. For the Gaussian expectation in (7) truncate each coordinate to a common compact interval using the bounded clamped range and a Gaussian union bound. On this box use the ordinary exponential series with bounded argument, since $\|F_j\|$ is bounded directly from the finite cell sizes. Its moments are the projected bridge tensors already described. Approximation errors propagate through the clamp by the displayed Lipschitz constant. This gives ordinary finite integrals and arbitrarily small rigorous truncation errors. For unspecified measures $\nu$ the formula is analytic, with effective quadrature contingent on access to the deterministic source integrals.
+### One deterministic error budget for (7)
+
+This subsection specifies sufficient truncations for evaluating the right side and center of (7). No path simulation is needed. Assume access to arbitrarily accurate deterministic source integrals, for example masses of prescribed half-open dyadic intervals for $\nu$. This holds for the named flat, pinned-bridge and $\delta_0$ sources and for profiles with computable cell integrals. For an unspecified finite positive measure the formula is analytic, with effective numerical evaluation contingent on input access. All scalar operations below may use outward enclosures. In particular $p_*$ in upper bounds can be replaced by the nearest-image lower bound
+$$
+ p_{\rm lo}=(2\pi t)^{-1/2}e^{-1/(8t)},\qquad m\ge m_{\rm lo}=V p_{\rm lo}>0.
+$$
+The ratio of term $n+2$ to term $n\ge1$ in the nonconstant part of $H(z)$ is $2\pi D^2 t z^2/(n+1)$, so a geometric majorant of each parity bounds the scalar tails.
+
+**Kernel errors.** Let $B_{ln}^2$ denote the following upper bound on $\|K_{ln}\|^2$ from (3), where $0^0=1$.
+$$
+ B_{ln}^2=(\epsilon/4)^l
+ \begin{cases}
+ 1 & n=0,\\
+ n!D^{n+1}J_n\, t^{(n-1)/2}/p_{\rm lo} & n\ge1.
+ \end{cases}
+$$
+Discard times with any gap below $\delta$, where $0<\delta<t$ and $\delta/t$ is rational. For $n=0$ discard nothing. The resulting norm error is at most $B_{ln}\sqrt{\theta_n}$, with $\theta_0=0$ and for $n\ge1$
+$$
+ \theta_n=\min\left\{1,
+ \frac{(n+1)\int_0^{\delta/t} v^{-1/2}(1-v)^{n/2-1}dv}
+      {\mathrm{Beta}(1/2,n/2)}\right\}.
+$$
+Indeed the gap simplex majorant in §2 has a $\mathrm{Beta}(1/2,n/2)$ fraction for each single gap. Use the union bound. For an elementary upper estimate of the numerator integral alone use $2\sqrt{\delta/t}(1-\delta/t)^{-1/2}$.
+
+To avoid any small denominator inside a bridge kernel, compute $m K_{ln}$ directly as
+$$
+ \int e^{A\epsilon y(1-y)/2}(\epsilon b_y)^{\otimes l}
+        \prod_{\text{successive gaps }v}p_v(\text{displacement})\,\nu(dy).
+$$
+There are $n+1$ kernels, including the single kernel at $n=0$. On retained gaps truncate each Fourier series at $|k|\le K$. The absolute error per kernel is at most
+$$
+ \xi=\frac{2e^{-2\pi^2\delta(K+1)^2}}{1-e^{-2\pi^2\delta(2K+3)}} .
+$$
+Both exact and truncated kernels are bounded in modulus by $Q=D/\sqrt\delta$. The truncated kernels have space and time derivative bounds
+$$
+ L_x=4\pi\sum_{k=1}^K k e^{-2\pi^2\delta k^2},\qquad
+ L_t=4\pi^2\sum_{k=1}^K k^2 e^{-2\pi^2\delta k^2}.
+$$
+
+Use a dyadic mesh of side $h$ for the start $y$, spatial variables and times divided by $t$. Split each time box exactly by the ordering and gap cuts. Approximate the smooth factors by their values at one point of each retained piece, taking a common start representative $y'$ for each source interval. Keep $b_{y'}$ exactly as a step function of its own variable. Volumes of the time pieces reduce to rational polytopes with factor $t^n$ after rescaling. Common refinements with the projection grids give finite sums for norms and projected coefficients.
+
+For clarity, put
+$$
+ \begin{aligned}
+ e&=\xi+2h(L_x+t L_t),\qquad W_*=\frac{V e^{A\epsilon/8}}{m_{\rm lo}},\\
+ e_m&= V e^{A\epsilon/8}\big(\xi+h L_x+A\epsilon h Q/2\big).
+ \end{aligned}
+$$
+Approximate $m$ by the same Fourier and start quadrature, clipping its estimate from below at $m_{\rm lo}$. Its error is at most $e_m$. For the corresponding approximate normalized tensor $\widetilde K_{ln}$, a sufficient norm error is
+$$
+ d_{ln}= B_{ln}\sqrt{\theta_n}
+ + t^{n/2} W_*\left[(n+1)Q^n e+
+      Q^{n+1}\left(A\epsilon h/2+l\sqrt h+e_m/m_{\rm lo}\right)\right].     \tag{7a}
+$$
+Indeed each displacement changes by at most $2h$ and each retained gap by at most $2th$. Telescope the products and use $\|b_y-b_{y'}\|_2^2\le |y-y'|$ and $\|b_y\|_2\le1$. The exponential factor has derivative bounded by $(A\epsilon/2)e^{A\epsilon/8}$. The last term comes from dividing by two normalizers bounded below by $m_{\rm lo}$. For fixed $l,n$, first reduce $\delta$, then increase $K$, then reduce $h$. Each step can achieve arbitrarily small error in its respective contribution.
+
+**Residual in (5).** Truncate to $l+n\le m_0$. The discarded part is bounded by $2^{-m_0}U(2A)$. For each retained term use the squared norm of $(I-P_j)\widetilde K_{ln}$, with additive error at most $(2B_{ln}+d_{ln})d_{ln}$ before multiplication by $A^{l+n}/(l!n!)$. This follows from contraction and the difference of squared norms. Denote the resulting upper enclosure including the tail by $E_j^+$.
+
+**Center of (7).** Put $p=2^j$, $d=p+p^2$, $F_*=\sqrt{\epsilon/4+pt}$. Then $\|F_j\|\le F_*$ since the occupation times in one time slice sum to $t/p$ and each cell has area $t/p^2$. On the Gaussian box $[-M,M]^d$ define
+$$
+ H_*=aM\sqrt d\, F_*+A F_*^2/2,\quad
+ L_*=|r|R^{|r-1|},\quad
+ d_*=\max_{l+n\le 2N_0}d_{ln}.
+$$
+Approximate the exponential in $Y_j$ by its Taylor polynomial through degree $N_0$ in its scalar exponent. This uses mixed moments of at most $2N_0$ coordinates of $F_j$. Each such moment is a tensor coefficient in a product of normalized cell indicators and has absolute error at most $d_*$ by (7a). The sum of absolute polynomial coefficients in the coordinates of $F_j$ is at most $\exp(d(aM+A/2))$ by the multinomial theorem.
+
+Partition the box into cells of side at most $h_G$. At one point of each cell clamp the approximate $Y_j$ to $[R^{-1},R]$, take the power and weight by the cell's Gaussian probability. An absolute error bound for this sum relative to the clamped expectation is
+$$
+ 2d R^{|r|}e^{-M^2/2}
+ + L_*\left[
+ e^{H_*}\frac{H_*^{N_0+1}}{(N_0+1)!}
+ + e^{d(aM+A/2)}d_*
+ + a F_* e^{H_*}\sqrt d\,h_G
+ \right].                                                        \tag{7b}
+$$
+The terms follow from the Gaussian union bound, the scalar Taylor remainder, the coefficient estimate, and $\|\nabla Y_j\|\le a F_* e^{H_*}$ on the box. The clamp is defined even for negative polynomial outputs. For fixed $j,R$ choose $M$, then $N_0$, then the tensor accuracy and $h_G$. Each required moment can be evaluated on its own mesh. Enclose the finite scalar sums and Gaussian cell masses to any additional desired tolerance.
+
+Add (7b) and $(1+C_{2r})R^{-|r|}+L_*\sqrt{E_j^+}$ to the arithmetic error for a two-sided enclosure in the normalization of (7). Multiply the interval by a positive enclosure of $m^r$. These controls are deliberately conservative. They establish termination in principle by (5) and (7), with no assertion of efficient quadrature.
 
 For example take $t=1$, $a=10^{-4}$, $\epsilon=0$, arbitrary nonzero deterministic data. Use $p_*\ge1/2$ by the Fourier expansion and $D<3/2$. Then $H(z)\le1+24(3z)/(1-3z)$ for $3z<1$ using $\sqrt\pi<2$ and $\Gamma((n+1)/2)\ge1/2$. Chebyshev gives a good set with $b=1-1/500,\rho=1/2,L=2\sqrt{D_2}/b$. At the coarsest projection $Y_0=\exp(-aG-A/2)$ and conditional Jensen gives a lower bound for inverse moments. Standard Python `python -I -B check.py` [verifies](output.txt) the two resulting rational enclosures. In particular $1<\mathbb EY^{-1}<1.01$ and $1<\mathbb EY^{-2}<1.02$ also for a point mass. These coarse numbers illustrate only the moment control.
 
